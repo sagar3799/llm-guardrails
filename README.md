@@ -6,8 +6,7 @@ PII, secret/API-key leakage, and toxicity detection, with policy-driven actions
 call anywhere in the core pipeline, so the guardrail never depends on the kind of system
 it's meant to constrain.
 
-Full design, rationale, and the review history behind every decision here live in
-[docs/buildplan.md](docs/buildplan.md).
+Design notes: [docs/buildplan.md](docs/buildplan.md).
 
 ## At a glance
 
@@ -90,7 +89,7 @@ check_input(text)                         check_output(text)
   [eval/output_results.md](eval/output_results.md). **Catch rate: 69.2% (9/13),
   false-positive rate: 0% (0/5), anonymization accuracy: 75%.** Two honest, unfixed
   failures: `unitary/toxic-bert` doesn't catch subtle/backhanded harassment (needs
-  fine-tuning to fix, out of scope by design — see docs/buildplan.md's "what not to do");
+  fine-tuning to fix, out of scope by design);
   and one phone number only triggers `warn` instead of `anonymize` because Presidio's
   phone recognizer scores that particular format at ~0.4 confidence (the same
   calibration nuance documented back in Phase 1). Building this eval is what surfaced
@@ -155,9 +154,7 @@ check_input(text)                         check_output(text)
 
 ## What's not here (and why)
 
-- **CI**: a from-scratch build wouldn't have anything behind it worth discussing in an
-  interview (see docs/buildplan.md, Revision 3) — it's optional polish, not part of the
-  resume-ready claim, and isn't claimed anywhere in this README or the resume lines.
+- **CI**: not set up yet. Tests are run locally.
 - **LangGraph demo wrapper**: deferred — it wraps a separate project's real code and
   wasn't needed to reach a complete, tested state here.
 
