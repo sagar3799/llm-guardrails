@@ -1,4 +1,4 @@
-"""Latency reproducibility benchmark. Not for resume weight — so another developer can
+"""Latency reproducibility benchmark. This exists so another developer can
 verify the latency numbers in the README against their own hardware instead of taking
 them on faith. Stdlib-only, no new dependency.
 
